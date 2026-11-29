@@ -1,0 +1,21 @@
+# Proxy AI KasirInAja — Cloudflare Workers
+# Deploy: npx wrangler deploy
+# PENTING: GEMINI_API_KEY TIDAK PERNAH ditulis di file ini.
+# Pasang lewat: npx wrangler secret put GEMINI_API_KEY
+
+name = "kasirinaja-ai-proxy"
+main = "index.ts"
+compatibility_date = "2026-11-29"
+
+# Batas pemakaian harian (bisa diubah tanpa ubah kode — edit angka di
+# sini lalu deploy ulang; aplikasi tidak perlu rebuild).
+[vars]
+DAILY_IMAGE_LIMIT = "50"
+DAILY_ANALYSIS_LIMIT = "50"
+GLOBAL_DAILY_IMAGE_LIMIT = "1000"
+GLOBAL_DAILY_ANALYSIS_LIMIT = "1000"
+
+# KV untuk penghitung batas harian (angka saja, tanpa isi data).
+# Dibuat saat deploy (lihat README.md langkah 4):
+#   npx wrangler kv namespace create AI_LIMITS
+# Lalu ganti "GANTI_DENGAN_ID_KV" di bawah dengan ID yang muncul.

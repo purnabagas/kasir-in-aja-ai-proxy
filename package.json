@@ -1,0 +1,18 @@
+{
+  "name": "kasirinaja-ai-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Proxy AI KasirInAja (Cloudflare Workers) — kunci Gemini hanya sebagai Worker Secret, tidak pernah ada di APK.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node test/mock-test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251118.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^3.99.0"
+  }
+}
